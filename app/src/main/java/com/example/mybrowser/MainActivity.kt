@@ -434,8 +434,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showBookmarksDialog() {
-        val titles = bookmarks.map { "${it.first}
-${it.second}" }.toTypedArray()
+        val titles = bookmarks.map { "${it.first}\n${it.second}" }.toTypedArray()
         AlertDialog.Builder(this)
             .setTitle("Bookmarks")
             .setItems(titles) { _, which ->
@@ -587,7 +586,7 @@ ${it.second}" }.toTypedArray()
     }
 
     private fun executeYtDlpDownload(url: String, title: String, formatSelector: String, audioOnly: Boolean) {
-        val safeTitle = title.replace(Regex("[\\/:*?"<>|]"), "_").take(60)
+        val safeTitle = title.replace(Regex("""[\\/:*?"<>|]"""), "_").take(60)
         Toast.makeText(this, "Downloading: $safeTitle", Toast.LENGTH_SHORT).show()
 
         Thread {
@@ -662,4 +661,4 @@ ${it.second}" }.toTypedArray()
             }
         })
     }
-                                            }
+}
